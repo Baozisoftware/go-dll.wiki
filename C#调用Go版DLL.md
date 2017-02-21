@@ -1,5 +1,5 @@
 #一. 前提
-[生成](https://github.com/Baozisoftware/go-dll/wiki/%E7%94%9F%E6%88%90DLL)一个Go的DLL.
+[生成](https://github.com/Baozisoftware/go-dll/wiki/%E7%94%9F%E6%88%90DLL)一个Go版DLL.
 
 #二. 关于Go导出类型的声明
 ##关于test.h(32位版本)
