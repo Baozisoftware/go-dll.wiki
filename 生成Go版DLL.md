@@ -54,7 +54,7 @@ set path=%path%;%mingw%
 执行完毕后会在当前目录生成`test.a,test.h`文件.
 
 #四. 用GCC生成DLL文件
-##DEF文件的编写
+## DEF文件的编写
 ```def
 EXPORTS
     Sum
@@ -64,7 +64,7 @@ EXPORTS
 ```
 ### 解释
 DEF文件以`EXPORTS`开头,第二行开始每行一个导出函数名称,与Go源文件中带有`//export`注释的导出函数对应.
-##用GCC命令行生成DLL
+## 用GCC命令行生成DLL
 `gcc test.def test.a -shared -lwinmm -lWs2_32 -o test.dll -Wl,--out-implib,test.lib`
 
 执行完毕后会在当前目录生成`test.dll,test.lib`文件.
