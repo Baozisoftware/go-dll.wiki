@@ -1,8 +1,8 @@
-#一. 前提
+# 一. 前提
 [生成](https://github.com/Baozisoftware/go-dll/wiki/%E7%94%9F%E6%88%90DLL)一个Go版DLL.
 
-#二. 关于Go导出类型的声明
-##关于test.h(32位版本)
+# 二. 关于Go导出类型的声明
+## 关于test.h(32位版本)
 ```c
 /* Created by "go tool cgo" - DO NOT EDIT. */
 
@@ -89,8 +89,8 @@ struct GoSlice
 }
 ```
 
-#三. DLL调用
-##声明
+# 三. DLL调用
+## 声明
 关于声明,和普通的Win32 API一样,例如:
 ```cs
 [DllImport("test", CallingConvention = CallingConvention.Cdecl)]
@@ -106,7 +106,7 @@ static extern GoString GetStr();
 static extern GoSlice GetBytes();
 ```
 注意`CallingConvention = CallingConvention.Cdecl)`不能被省略,否则可能会抛出异常.
-##关于Go的数组(切片)返回问题
+## 关于Go的数组(切片)返回问题
 例如上面的GetBytes就是返回一个数组(切片),但是直接调用就会发现程序直接崩溃,甚至不会抛出异常.
 这是因为Go1.5以上版本运行时检查引发的异常退出,当返回值或者参数包含Go指针的时候,就会异常退出,因此需要设置一个`GODEBUG`环境变量,如:
 ```cs
