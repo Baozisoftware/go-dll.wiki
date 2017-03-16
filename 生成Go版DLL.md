@@ -1,7 +1,7 @@
-#一. 前提
+# 一. 前提
 安装MinGW32(以生成32位DLL),MinGW64(以生成64位DLL).
 
-#二. Go语言部分
+# 二. Go语言部分
 ```go
 package main
 
@@ -30,12 +30,12 @@ func GetBytes() []byte {
 
 func main(){}
 ```
-##解释:
+## 解释:
 1.  按照Go语言本身的导出规则编码,并用`//export 函数名` 进行注释以作为静态库的导出函数;
 2.  `main`函数仍是必须的,即使它什么都没有;
 3.  如有必要,依然可以加入`init`函数.
 
-#三. 编译静态库
+# 三. 编译静态库
 ##环境变量问题
 ```sh 
 set CGO_ENABLED=1
@@ -62,13 +62,13 @@ EXPORTS
     GetStr
     GetBytes
 ```
-###解释
+### 解释
 DEF文件以`EXPORTS`开头,第二行开始每行一个导出函数名称,与Go源文件中带有`//export`注释的导出函数对应.
 ##用GCC命令行生成DLL
 `gcc test.def test.a -shared -lwinmm -lWs2_32 -o test.dll -Wl,--out-implib,test.lib`
 
 执行完毕后会在当前目录生成`test.dll,test.lib`文件.
-#五. 补充说明
+# 五. 补充说明
 以上一轮操作可以生成32或64位的DLL文件,如果需要生成另一个平台的文件,请重新设置上面的`GOARCH`和`mingw`变量值,并重复第三,四步即可.
 
 **UPX压缩:**Go版的DLL和Go版的可执行文件一样可以使用UPX压缩,压缩率在40%左右.
