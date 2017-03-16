@@ -36,7 +36,7 @@ func main(){}
 3.  如有必要,依然可以加入`init`函数.
 
 # 三. 编译静态库
-##环境变量问题
+## 环境变量问题
 ```sh 
 set CGO_ENABLED=1
 set GOARCH=386
